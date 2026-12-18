@@ -1,0 +1,35 @@
+{
+  "screenshot": "2026-12-12",
+  "tab": "sell",
+  "rows": [
+    {
+      "commodity": "Human Food Bars",
+      "scu": 0,
+      "level": 1,
+      "price": 470,
+      "levelName": "Out of Stock"
+    },
+    {
+      "commodity": "Construction Materials",
+      "scu": 247,
+      "level": 3,
+      "price": 11000,
+      "levelName": "Low Inventory"
+    },
+    {
+      "commodity": "Corundum",
+      "scu": 0,
+      "level": 1,
+      "price": 3500,
+      "levelName": "Out of Stock"
+    },
+    {
+      "commodity": "Aluminum",
+      "scu": 0,
+      "level": 1,
+      "price": 3600,
+      "levelName": "Out of Stock"
+    }
+  ],
+  "note": "Construction Materials runs straight into 247 SCU (issue #32)."
+}

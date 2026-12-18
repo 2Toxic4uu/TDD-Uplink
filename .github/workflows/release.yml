@@ -1,0 +1,162 @@
+# Public repo only: build the Windows installer and the Linux AppImage for a version tag
+# (pushed there by sync-public.yml in the dev repo) and publish them as a GitHub Release.
+#   vX.Y.Z-draft.N = draft pre-release, only visible to the owner; no channel files
+#   vX.Y.Z-beta.N  = published pre-release + beta.json
+#   vX.Y.Z         = normal release + stable.json and beta.json
+# Channel files (the updater manifests) live on the fixed pre-release `updater`.
+#
+# Secrets (public repo, Settings > Secrets and variables > Actions):
+#   UEX_APP_TOKEN                       TDD Uplink's UEX app token, embedded at build time
+#   TAURI_SIGNING_PRIVATE_KEY           updater signing key (`pnpm tauri signer generate`)
+#   TAURI_SIGNING_PRIVATE_KEY_PASSWORD  its password
+# Drafts build without them; beta and normal releases refuse to publish without them.
+name: Release
+
+on:
+  push:
+    tags: ["v[0-9]+.[0-9]+.[0-9]+*"] # semver tags only
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    if: github.repository == '2Toxic4uu/TDD-Uplink'
+    strategy:
+      fail-fast: true
+      matrix:
+        include:
+          - os: windows-latest
+            bundle: nsis
+          # 24.04: the prebuilt ONNX Runtime needs glibc 2.38+, so the AppImage needs glibc 2.39+.
+          - os: ubuntu-24.04
+            bundle: appimage
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60 # a lost runner otherwise hangs for GitHub's 6 h default
+    steps:
+      - uses: actions/checkout@v4
+      - name: Linux build dependencies
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf libdbus-1-dev
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+
+      - name: Refuse a public release without the built-in UEX token
+        if: ${{ contains(github.ref_name, '-draft.') == false }}
+        shell: bash
+        env:
+          UEX_APP_TOKEN: ${{ secrets.UEX_APP_TOKEN }}
+        run: |
+          if [ -z "$UEX_APP_TOKEN" ]; then
+            echo "::error::secret UEX_APP_TOKEN missing: refusing to build $GITHUB_REF_NAME"; exit 1
+          fi
+
+      # tauri.conf.json takes its version from package.json; Cargo's is set too so the UEX user agent matches
+      - name: Set version from tag
+        shell: bash
+        run: |
+          v="${GITHUB_REF_NAME#v}"
+          npm version "$v" --no-git-tag-version --allow-same-version
+          sed -i.bak "0,/^version = \".*\"/s//version = \"$v\"/" Cargo.toml && rm Cargo.toml.bak
+
+      - run: pnpm install --frozen-lockfile
+      - name: Lint and test
+        shell: bash
+        run: |
+          pnpm check
+          pnpm lint
+          pnpm test
+          cargo test --workspace
+
+      # secrets go to this step only; tauri build signs the updater files when the key is set
+      - name: Build
+        shell: bash
+        env:
+          UEX_APP_TOKEN: ${{ secrets.UEX_APP_TOKEN }}
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+        run: pnpm tauri build --bundles ${{ matrix.bundle }}
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.bundle }}
+          if-no-files-found: error
+          path: |
+            target/release/bundle/nsis/*-setup.exe
+            target/release/bundle/nsis/*-setup.exe.sig
+            target/release/bundle/appimage/*.AppImage
+            target/release/bundle/appimage/*.AppImage.sig
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+
+      # upload-artifact keeps the folders below the paths' common root (nsis/, appimage/)
+      - name: Move the bundles up into dist
+        run: find dist -mindepth 2 -type f -exec mv -t dist {} +
+
+      - name: Publish release
+        working-directory: dist
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.ref_name }}
+          SHA: ${{ github.sha }}
+        run: |
+          set -e
+          shopt -s nullglob
+          exe=(*-setup.exe); img=(*.AppImage)
+          if [ ${#exe[@]} -eq 0 ] || [ ${#img[@]} -eq 0 ]; then
+            echo "::error::installer or AppImage missing from the build artifacts"; ls -lR; exit 1
+          fi
+          files=("${exe[0]}" "${img[0]}")
+          # channel: normal (no "-"), beta (-beta.), anything else = draft without channel files
+          if [[ "$TAG" != *-* ]]; then channel=stable; elif [[ "$TAG" == *-beta.* ]]; then channel=beta; else channel=draft; fi
+          signed=yes
+          for f in "${files[@]}"; do [ -f "$f.sig" ] || signed=no; done
+          if [ "$signed" = no ] && [ "$channel" != draft ]; then
+            echo "::error::no updater signatures (signing secrets or updater config missing): refusing to publish $TAG"
+            exit 1
+          fi
+          if [ "$signed" = yes ]; then
+            for f in "${exe[0]}" "${img[0]}"; do files+=("$f.sig"); done
+            # updater manifest; the urls point at the assets of THIS release
+            base="https://github.com/$GH_REPO/releases/download/$TAG"
+            jq -n --arg v "${TAG#v}" --arg d "$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
+              --arg wu "$base/${exe[0]// /.}" --rawfile ws "${exe[0]}.sig" \
+              --arg lu "$base/${img[0]// /.}" --rawfile ls "${img[0]}.sig" \
+              '{version:$v, notes:("TDD Uplink " + $v), pub_date:$d, platforms:{
+                "windows-x86_64":{signature:$ws, url:$wu}, "linux-x86_64":{signature:$ls, url:$lu}}}' > latest.json
+            if [ "$channel" = draft ]; then files+=(latest.json); fi
+          fi
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "${files[@]}" --clobber
+          else
+            case "$channel" in
+              draft) flags=(--draft --prerelease) ;;
+              beta) flags=(--prerelease) ;;
+              stable) flags=(--latest) ;;
+            esac
+            gh release create "$TAG" "${files[@]}" "${flags[@]}" --title "TDD Uplink $TAG" --generate-notes
+          fi
+          if [ "$channel" != draft ]; then
+            # fixed pre-release holding the channel files (pre-release so it never becomes "latest")
+            gh release view updater >/dev/null 2>&1 || gh release create updater --prerelease --target "$SHA" --title "Update channel files - do not delete" --notes "stable.json and beta.json read by the in-app updater."
+            cp latest.json beta.json
+            up=(beta.json)
+            if [ "$channel" = stable ]; then cp latest.json stable.json; up+=(stable.json); fi
+            gh release upload updater "${up[@]}" --clobber
+          fi

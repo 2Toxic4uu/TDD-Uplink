@@ -1,0 +1,28 @@
+{
+  "screenshot": "2026-12-14",
+  "tab": "buy",
+  "rows": [
+    {
+      "commodity": "Human Food Bars",
+      "scu": 6000,
+      "level": 7,
+      "price": 416,
+      "levelName": "Max Inventory"
+    },
+    {
+      "commodity": "Nitrogen",
+      "scu": 1701,
+      "level": 6,
+      "price": 2439,
+      "levelName": "Very High Inventory"
+    },
+    {
+      "commodity": "Stims",
+      "scu": 215,
+      "level": 3,
+      "price": 3886,
+      "levelName": "Low Inventory"
+    }
+  ],
+  "note": "Nitrogen's level line was read glued onto the name."
+}

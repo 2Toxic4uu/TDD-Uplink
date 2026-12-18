@@ -1,0 +1,35 @@
+{
+  "screenshot": "2026-11-26",
+  "tab": "sell",
+  "rows": [
+    {
+      "commodity": "E'tam",
+      "scu": 0,
+      "level": 1,
+      "price": 23000,
+      "levelName": "Out of Stock"
+    },
+    {
+      "commodity": "Helium",
+      "scu": 0,
+      "level": 1,
+      "price": 1000,
+      "levelName": "Out of Stock"
+    },
+    {
+      "commodity": "Hephaestanite",
+      "scu": 0,
+      "level": 1,
+      "price": 4600,
+      "levelName": "Out of Stock"
+    },
+    {
+      "commodity": "Iron",
+      "scu": 0,
+      "level": 1,
+      "price": 3900,
+      "levelName": "Out of Stock"
+    }
+  ],
+  "note": "The price misread as 81,000 by PP-OCRv6 is 1,000 (Helium)."
+}

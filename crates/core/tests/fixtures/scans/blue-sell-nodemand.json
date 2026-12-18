@@ -1,0 +1,35 @@
+{
+  "screenshot": "2026-11-20",
+  "tab": "sell",
+  "rows": [
+    {
+      "commodity": "Beradom",
+      "scu": 0,
+      "level": 1,
+      "price": 150000,
+      "levelName": "Out of Stock"
+    },
+    {
+      "commodity": "Feynmaline",
+      "scu": 0,
+      "level": 1,
+      "price": 350000,
+      "levelName": "Out of Stock"
+    },
+    {
+      "commodity": "Glacosite",
+      "scu": 0,
+      "level": 1,
+      "price": 100000,
+      "levelName": "Out of Stock"
+    },
+    {
+      "commodity": "Party Favors",
+      "scu": 200,
+      "level": 7,
+      "price": 5100,
+      "levelName": "Max Inventory"
+    }
+  ],
+  "note": "Top card is cut off (only cargo sizes visible); skip it. Party Favors is under a NO DEMAND header."
+}

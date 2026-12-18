@@ -1,0 +1,34 @@
+{
+  "screenshot": "2026-11-22",
+  "tab": "sell",
+  "rows": [
+    {
+      "commodity": "Tin",
+      "scu": 0,
+      "level": 1,
+      "price": 4300,
+      "levelName": "Out of Stock"
+    },
+    {
+      "commodity": "Titanium",
+      "scu": 3760,
+      "level": 4,
+      "price": 7700,
+      "levelName": "Medium Inventory"
+    },
+    {
+      "commodity": "Tungsten",
+      "scu": 0,
+      "level": 1,
+      "price": 12000,
+      "levelName": "Out of Stock"
+    },
+    {
+      "commodity": "Lindinium",
+      "scu": 0,
+      "level": 1,
+      "price": 46000,
+      "levelName": "Out of Stock"
+    }
+  ]
+}

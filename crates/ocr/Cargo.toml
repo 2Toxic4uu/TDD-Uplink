@@ -1,0 +1,16 @@
+[package]
+name = "uplink-ocr"
+description = "TDD Uplink OCR engine: PP-OCRv6 via oar-ocr (ONNX Runtime built into the binary)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[dependencies]
+# No `auto-download`: models are bundled (src-tauri/resources/ocr), never fetched at runtime.
+oar-ocr = { version = "0.11.2", default-features = false, features = ["download-binaries", "simd"] }
+uplink-core = { path = "../core" }
+
+[dev-dependencies]
+serde_json = "1.0.157"

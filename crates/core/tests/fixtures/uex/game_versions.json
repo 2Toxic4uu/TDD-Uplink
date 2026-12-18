@@ -1,0 +1,9 @@
+{
+ "status": "ok",
+ "http_code": 200,
+ "data": {
+  "live": "4.10.3",
+  "ptu": "5.0.0"
+ },
+ "message": ""
+}

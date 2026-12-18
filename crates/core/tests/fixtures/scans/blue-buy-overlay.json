@@ -1,0 +1,35 @@
+{
+  "screenshot": "2026-11-24",
+  "tab": "buy",
+  "rows": [
+    {
+      "commodity": "Processed Food",
+      "scu": 12000,
+      "level": 7,
+      "price": 1202,
+      "levelName": "Max Inventory"
+    },
+    {
+      "commodity": "Waste",
+      "scu": 250000,
+      "level": 7,
+      "price": 232,
+      "levelName": "Max Inventory"
+    },
+    {
+      "commodity": "Aluminum",
+      "scu": 692,
+      "level": 3,
+      "price": 3441,
+      "levelName": "Low Inventory"
+    },
+    {
+      "commodity": "Corundum",
+      "scu": 517,
+      "level": 4,
+      "price": 3159,
+      "levelName": "Medium Inventory"
+    }
+  ],
+  "note": "A hangar marker overlaps the Waste price."
+}

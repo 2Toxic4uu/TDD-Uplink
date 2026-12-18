@@ -1,0 +1,43 @@
+{
+  "screenshot": "2026-12-13",
+  "tab": "sell",
+  "rows": [
+    {
+      "commodity": "Quantainium",
+      "scu": 0,
+      "level": 1,
+      "price": 150000,
+      "levelName": "Out of Stock"
+    },
+    {
+      "commodity": "Ranta Dung",
+      "scu": 0,
+      "level": 1,
+      "price": 33000,
+      "levelName": "Out of Stock"
+    },
+    {
+      "commodity": "Recycled Material Composite",
+      "scu": 212,
+      "level": 2,
+      "price": 6000,
+      "levelName": "Very Low Inventory",
+      "knownMiss": true
+    },
+    {
+      "commodity": "Stileron",
+      "scu": 0,
+      "level": 1,
+      "price": 140000,
+      "levelName": "Out of Stock"
+    },
+    {
+      "commodity": "Sunset Berries",
+      "scu": 0,
+      "level": 1,
+      "price": 79000,
+      "levelName": "Out of Stock"
+    }
+  ],
+  "note": "The Stileron icon carries a small 'Tng' label, read as 'Teg' (issue #123). Recycled Material Composite runs into '212 SCU' (issues #96 and #97, left unscored)."
+}

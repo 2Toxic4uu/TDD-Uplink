@@ -1,0 +1,35 @@
+{
+  "screenshot": "2026-11-17",
+  "tab": "buy",
+  "rows": [
+    {
+      "commodity": "Waste",
+      "scu": 30000,
+      "level": 7,
+      "price": 229,
+      "levelName": "Max Inventory"
+    },
+    {
+      "commodity": "Aluminum",
+      "scu": 1056,
+      "level": 3,
+      "price": 2584,
+      "levelName": "Low Inventory"
+    },
+    {
+      "commodity": "Ammonia",
+      "scu": 12000,
+      "level": 7,
+      "price": 747,
+      "levelName": "Max Inventory"
+    },
+    {
+      "commodity": "Argon",
+      "scu": 24000,
+      "level": 7,
+      "price": 300,
+      "levelName": "Max Inventory"
+    }
+  ],
+  "note": "Tilted screen."
+}

@@ -1,0 +1,42 @@
+{
+  "screenshot": "2026-12-14",
+  "tab": "sell",
+  "rows": [
+    {
+      "commodity": "Aluminum",
+      "scu": 0,
+      "level": 1,
+      "price": 3800,
+      "levelName": "Out of Stock"
+    },
+    {
+      "commodity": "Titanium",
+      "scu": 520,
+      "level": 1,
+      "price": 8300,
+      "levelName": "Out of Stock"
+    },
+    {
+      "commodity": "Agricium",
+      "scu": 0,
+      "level": 1,
+      "price": 10000,
+      "levelName": "Out of Stock"
+    },
+    {
+      "commodity": "Corundum",
+      "scu": 0,
+      "level": 1,
+      "price": 3700,
+      "levelName": "Out of Stock"
+    },
+    {
+      "commodity": "Diamond",
+      "scu": 0,
+      "level": 1,
+      "price": 7400,
+      "levelName": "Out of Stock"
+    }
+  ],
+  "note": "Level line sits under the name; OCR once merged it into the name (ALUMINUM OUT matched Aluminum (Ore))."
+}

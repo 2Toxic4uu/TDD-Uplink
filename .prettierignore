@@ -1,0 +1,10 @@
+*.md
+pnpm-lock.yaml
+build/
+.svelte-kit/
+target/
+src-tauri/gen/
+src/lib/bindings.ts
+LICENSE
+crates/**/fixtures/
+components.json

@@ -1,0 +1,35 @@
+{
+  "screenshot": "2026-08-27",
+  "tab": "buy",
+  "rows": [
+    {
+      "commodity": "Corundum",
+      "scu": 685,
+      "level": 3,
+      "price": 3015,
+      "levelName": "Low Inventory"
+    },
+    {
+      "commodity": "Titanium",
+      "scu": 353,
+      "level": 2,
+      "price": 7681,
+      "levelName": "Very Low Inventory"
+    },
+    {
+      "commodity": "Carbon",
+      "scu": 24000,
+      "level": 7,
+      "price": 283,
+      "levelName": "Max Inventory"
+    },
+    {
+      "commodity": "Ship Ammunition - Size 1",
+      "scu": 12000,
+      "level": 7,
+      "price": 6868,
+      "levelName": "Max Inventory"
+    }
+  ],
+  "note": "Bottom card is cut off; skip it."
+}

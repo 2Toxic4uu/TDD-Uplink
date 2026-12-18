@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <!-- Placeholder logo (2026-12-18): three uplink chevrons in the app's amber on its dark panel colour -->
+  <rect width="1024" height="1024" rx="200" fill="#14171c"/>
+  <rect x="24" y="24" width="976" height="976" rx="180" fill="none" stroke="#2a2f37" stroke-width="16"/>
+  <g fill="none" stroke="#f0a43a" stroke-linecap="round" stroke-linejoin="round" stroke-width="96">
+    <polyline points="272,780 512,560 752,780" opacity="0.35"/>
+    <polyline points="272,600 512,380 752,600" opacity="0.65"/>
+    <polyline points="272,420 512,200 752,420"/>
+  </g>
+</svg>

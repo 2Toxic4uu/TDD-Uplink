@@ -1,0 +1,26 @@
+[package]
+name = "uplink-core"
+description = "TDD Uplink core: UEX client, SQLite cache, call budget"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[dependencies]
+image = { version = "0.25", default-features = false, features = ["jpeg", "png"] }
+notify = "9.0.0"
+reqwest = { version = "0.13.5", default-features = false, features = ["json", "rustls", "gzip", "query", "http2"] }
+rusqlite = { version = "0.43", features = ["bundled"] }
+rusqlite_migration = "2.9"
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+specta = { version = "=2.0.0-rc.29", features = ["derive"], optional = true }
+thiserror = "2.0.21"
+tokio = { version = "1.54.1", features = ["time", "sync", "macros", "rt"] }
+
+[dev-dependencies]
+tokio = { version = "1.54.1", features = ["rt-multi-thread", "macros"] }
+
+[features]
+specta = ["dep:specta"]
